@@ -1,4 +1,4 @@
-package com.example.Hardware.Repository;
+/*package com.example.Hardware.Repository;
 
 import com.example.Hardware.Domain.Hardware;
 import org.springframework.stereotype.Repository;
@@ -8,14 +8,14 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class MockHardwareRepositoryImpl implements HardwareRepository{
+public class HardwareRepositoryImpl implements HardwareRepository{
     private static List<Hardware> hardwareList;
 
     static {
-       hardwareList = new ArrayList<>();
-       hardwareList.add(new Hardware( "RYZEN", "CPU01", 200.99, "CPU", 10 ,1));
-       hardwareList.add(new Hardware( "ASUS","MBO001",  251.99,"GPU", 4,2 ));
-       hardwareList.add(new Hardware("Kingston", "RAM001", 120.99, "RAM", 15,3));
+        hardwareList = new ArrayList<>();
+        hardwareList.add(new Hardware( "RYZEN", "CPU01", 200.99, "CPU", 10 ,1));
+        hardwareList.add(new Hardware( "ASUS","MBO001",  251.99,"GPU", 4,2 ));
+        hardwareList.add(new Hardware("Kingston", "RAM001", 120.99, "RAM", 15,3));
     }
     @Override
     public Hardware getHardwareByName(String naziv ){
@@ -35,8 +35,8 @@ public class MockHardwareRepositoryImpl implements HardwareRepository{
 
     @Override
     public Hardware saveHardware(Hardware hardware) {
-       hardwareList.add(hardware);
-       return hardware;
+        hardwareList.add(hardware);
+        return hardware;
     }
 
     @Override
@@ -46,7 +46,7 @@ public class MockHardwareRepositoryImpl implements HardwareRepository{
     @Override
     public Optional<Hardware> updateHardware(Hardware hardwareToUpdate, Integer id) {
 
-        for (int i = 0; i < hardwareList.size(); i++) {
+        for (inti = 0; i < hardwareList.size(); i++) {
 
             if (hardwareList.get(i).getId().equals(id)) {
 
@@ -77,6 +77,9 @@ public class MockHardwareRepositoryImpl implements HardwareRepository{
         return hardwareList.removeIf(h -> h.getId() != null && h.getId().equals(id));
     }
 }
+
+
+ */
 
 
 

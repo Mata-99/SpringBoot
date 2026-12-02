@@ -1,4 +1,4 @@
-package com.example.Hardware.Repository;
+/*package com.example.Hardware.Repository;
 
 import com.example.Hardware.Domain.Hardware;
 import com.example.Hardware.Domain.HardwareDTO;
@@ -22,3 +22,4 @@ public interface HardwareRepository {
 
     boolean deleteHardware(Integer id);
 }
+*/

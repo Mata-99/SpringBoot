@@ -20,7 +20,5 @@ public class HardwareDTO {
     @Positive(message = "Cijena mora biti veca od 0")
     private Double cijena;
 
-    @NotBlank(message = "Tip je obavezan")
-    private String tip;
 
 }

@@ -30,19 +30,19 @@ public class HardwareController {
     }
     @PostMapping
     public Hardware saveHardware(@Valid @RequestBody Hardware Hardware){
-        Hardware generatedId = hardwareService.saveHardware(Hardware);
-            return generatedId;
-        }
-        @PutMapping("/{id}")
+        Hardware generatedId = hardwareService.save(Hardware);
+        return generatedId;
+    }
+    @PutMapping("/{id}")
     public ResponseEntity<?> hardwareUpdate(@Valid @RequestBody HardwareDTO hardwareDTO, @PathVariable Integer id){
-        if(hardwareService.hardwareByid(id)) {
+        if(hardwareService.findByid(id)) {
             hardwareService.updateHardware(hardwareDTO, id);
             return  ResponseEntity.ok(hardwareDTO);
         }
         else {
             return  ResponseEntity.notFound().build();
         }
-        }
+    }
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> hardwareDelete(@PathVariable Integer id) {
         if (hardwareService.deleteHardware(id)) {
@@ -50,9 +50,4 @@ public class HardwareController {
         }
         return ResponseEntity.notFound().build();
     }
-    }
-
-
-
-
-
+}
