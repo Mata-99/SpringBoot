@@ -3,6 +3,7 @@ package com.example.Hardware.Controller;
 import com.example.Hardware.Domain.Hardware;
 import com.example.Hardware.Repository.SpringDataHardwareRepository;
 
+import com.example.Hardware.Service.HardwareService;
 import lombok.AllArgsConstructor;
 
 
@@ -14,6 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 public class HardwareController {
 
+    private  final HardwareService hardwareService;
     private SpringDataHardwareRepository springDataHardwareRepository;
 
     @GetMapping()
@@ -31,9 +33,14 @@ public class HardwareController {
     }
     @PutMapping("/{id}")
     public Hardware updateHardware(@PathVariable Integer id, @RequestBody Hardware hardware){
-        return springDataHardwareRepository.save(hardware);
+        return hardwareService.updateHardware(id, hardware);
     }
+
+    @DeleteMapping("/{id}")
+    public void  deleteHardware(@PathVariable  Integer id){
+       hardwareService.deleteHardware(id);
     }
+}
 
     /*@GetMapping("/{naziv}")
     public Hardware getHardwareByName(@PathVariable String naziv) {

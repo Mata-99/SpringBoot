@@ -89,13 +89,17 @@ public class HardwareServiceImpl implements  HardwareService{
      return false;
  }
     @Override
-    public void updateHardware(Integer id, Hardware hardware) {
-        Hardware h = springDataHardwareRepository.getById(id);
+    public Hardware updateHardware(Integer id, Hardware hardware) {
+       Hardware h = springDataHardwareRepository.findById(id).orElseThrow(()->new RuntimeException("Hardware nije pronadjen"));
 
         h.setSifra(hardware.getSifra());
         h.setCijena(hardware.getCijena());
         h.setKolicinaNaStanju(hardware.getKolicinaNaStanju());
+        h.setNaziv(hardware.getNaziv());
 
-        springDataHardwareRepository.save(h);
+
+
+
+        return springDataHardwareRepository.save(h);
     }
 }

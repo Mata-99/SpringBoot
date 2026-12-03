@@ -8,6 +8,4 @@ import java.util.Optional;
 
 public interface SpringDataHardwareRepository extends JpaRepository<Hardware, Integer> {
 
-
-
 }

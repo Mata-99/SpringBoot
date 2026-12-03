@@ -20,6 +20,6 @@ public interface HardwareService {
 
     Optional<Hardware> findHardwareById(Integer id);
 
-    void updateHardware(Integer id, Hardware hardware);
+    Hardware updateHardware(Integer id, Hardware hardware);
     boolean deleteHardware(Integer id);
 }
