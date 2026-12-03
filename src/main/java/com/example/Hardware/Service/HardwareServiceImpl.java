@@ -1,7 +1,6 @@
 package com.example.Hardware.Service;
 
 import com.example.Hardware.Domain.Hardware;
-import com.example.Hardware.Domain.HardwareDTO;
 
 import com.example.Hardware.Repository.SpringDataHardwareRepository;
 import lombok.AllArgsConstructor;
@@ -13,7 +12,7 @@ import java.util.Optional;
 @Service
 @AllArgsConstructor
 public class HardwareServiceImpl implements  HardwareService{
-    private final SpringDataHardwareRepository hardwareRepository;
+    private final SpringDataHardwareRepository springDataHardwareRepository;
 
 
  /*   public Hardware getHardwareByName(String name) {
@@ -25,7 +24,7 @@ public class HardwareServiceImpl implements  HardwareService{
 
     @Override
     public List<Hardware> findAll() {
-        return hardwareRepository.findAll();
+        return springDataHardwareRepository.findAll();
     }
 
   /*  @Override
@@ -42,9 +41,11 @@ public class HardwareServiceImpl implements  HardwareService{
 
    */
 
+
+
     @Override
-    public Hardware save(Hardware hardware) {
-        return hardwareRepository.save(hardware);
+    public Hardware saveHardware(Hardware hardware) {
+        return springDataHardwareRepository.save(hardware);
     }
 
   /*  @Override
@@ -53,10 +54,14 @@ public class HardwareServiceImpl implements  HardwareService{
     }
    */
 
+
     @Override
-    public boolean findById(Integer id){
-        return hardwareRepository.findById();
+    public Optional<Hardware> findHardwareById(Integer id) {
+        return springDataHardwareRepository.findById(id);
     }
+
+
+
 
  /*   @Override
     public Optional<HardwareDTO> updateHardware(HardwareDTO hardwareDTO, Integer id){
@@ -73,8 +78,24 @@ public class HardwareServiceImpl implements  HardwareService{
     }
 
   */
+ @Override
+ public boolean deleteHardware(Integer id) {
+
+     if(springDataHardwareRepository.existsById(id)){
+         springDataHardwareRepository.deleteById(id);
+         return true;
+     }
+
+     return false;
+ }
     @Override
-    public boolean deleteById(Integer id) {
-        return hardwareRepository.deleteById();
+    public void updateHardware(Integer id, Hardware hardware) {
+        Hardware h = springDataHardwareRepository.getById(id);
+
+        h.setSifra(hardware.getSifra());
+        h.setCijena(hardware.getCijena());
+        h.setKolicinaNaStanju(hardware.getKolicinaNaStanju());
+
+        springDataHardwareRepository.save(h);
     }
 }

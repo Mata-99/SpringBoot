@@ -1,14 +1,11 @@
 package com.example.Hardware.Controller;
 
 import com.example.Hardware.Domain.Hardware;
-import com.example.Hardware.Domain.HardwareDTO;
-import com.example.Hardware.Service.HardwareService;
+import com.example.Hardware.Repository.SpringDataHardwareRepository;
 
-import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,19 +14,35 @@ import java.util.List;
 @AllArgsConstructor
 public class HardwareController {
 
-    private HardwareService hardwareService;
+    private SpringDataHardwareRepository springDataHardwareRepository;
 
-    @GetMapping
-    public List<HardwareDTO> getHardwareDTO() {
-        return hardwareService.getHardwareDTO();
+    @GetMapping()
+    public List<Hardware> findAll() {
+        return springDataHardwareRepository.findAll();
+    }
+    @GetMapping("/{id}")
+    public Hardware findHardwareById(@PathVariable Integer id) {
+
+        return springDataHardwareRepository.findById(id).orElse(null);
+    }
+    @PostMapping
+    public Hardware saveHardware(@RequestBody Hardware hardware){
+        return springDataHardwareRepository.save(hardware);
+    }
+    @PutMapping("/{id}")
+    public Hardware updateHardware(@PathVariable Integer id, @RequestBody Hardware hardware){
+        return springDataHardwareRepository.save(hardware);
+    }
     }
 
-    @GetMapping("/{naziv}")
+    /*@GetMapping("/{naziv}")
     public Hardware getHardwareByName(@PathVariable String naziv) {
         return hardwareService.getHardwareByName(naziv);
     }
+
+
     @PostMapping
-    public Hardware saveHardware(@Valid @RequestBody Hardware Hardware){
+    public Hardware save(@Valid @RequestBody Hardware Hardware){
         Hardware generatedId = hardwareService.save(Hardware);
         return generatedId;
     }
@@ -50,4 +63,6 @@ public class HardwareController {
         }
         return ResponseEntity.notFound().build();
     }
-}
+
+     */
+

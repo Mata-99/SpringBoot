@@ -13,11 +13,12 @@ import lombok.NoArgsConstructor;
 public class Hardware {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private  Integer id;
     private String naziv;
     private  String sifra;
     private  Double cijena;
     private Integer kolicinaNaStanju;
-    private  Integer id;
+
 
     @ManyToOne
     @JoinColumn(name = "type_id")

@@ -1,7 +1,6 @@
 package com.example.Hardware.Service;
 
 import com.example.Hardware.Domain.Hardware;
-import com.example.Hardware.Domain.HardwareDTO;
 
 import java.util.List;
 import java.util.Optional;
@@ -13,11 +12,14 @@ public interface HardwareService {
     Hardware getHardwareByName(String name);
 
   */
-    Hardware save(Hardware hardware);
+    Hardware saveHardware(Hardware hardware);
     /*Optional<HardwareDTO> updateHardware(HardwareDTO hardwareDTO, Integer id);
      */
 
-    boolean findById(Integer id);
 
-    boolean deleteById(Integer id);
+
+    Optional<Hardware> findHardwareById(Integer id);
+
+    void updateHardware(Integer id, Hardware hardware);
+    boolean deleteHardware(Integer id);
 }
